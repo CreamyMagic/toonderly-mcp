@@ -1,0 +1,51 @@
+{
+  "manifest_version": "0.3",
+  "name": "toonderly-mcp",
+  "display_name": "Toonderly — AI Cartoon Generator",
+  "version": "1.0.0",
+  "description": "Turn text prompts and photos into cartoon, Pixar 3D, and anime artwork via Toonderly.",
+  "author": {
+    "name": "Toonderly",
+    "url": "https://aicartoongenerator.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CreamyMagic/toonderly-mcp.git"
+  },
+  "homepage": "https://aicartoongenerator.io/mcp",
+  "documentation": "https://aicartoongenerator.io/mcp",
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/toonderly-mcp.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/bin/toonderly-mcp.mjs"],
+      "env": {
+        "TOONDERLY_API_KEY": "${user_config.api_key}",
+        "TOONDERLY_API_BASE_URL": "${user_config.api_base_url}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Toonderly API Key",
+      "description": "Get an API key at https://aicartoongenerator.io/mcp. Optional for list_styles; required for image generation and credits.",
+      "sensitive": true,
+      "required": false
+    },
+    "api_base_url": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Optional API base URL override.",
+      "default": "https://aicartoongenerator.io",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

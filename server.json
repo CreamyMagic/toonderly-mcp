@@ -1,0 +1,51 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.CreamyMagic/toonderly-mcp",
+  "title": "Toonderly — AI Cartoon Generator",
+  "description": "Turn text prompts and photos into cartoon, Pixar 3D, and anime artwork via Toonderly.",
+  "version": "1.0.0",
+  "websiteUrl": "https://aicartoongenerator.io/mcp",
+  "repository": {
+    "url": "https://github.com/CreamyMagic/toonderly-mcp",
+    "source": "github",
+    "id": "1493671635"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/CreamyMagic/toonderly-mcp/releases/download/v1.0.0/toonderly-mcp.mcpb",
+      "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TOONDERLY_API_KEY",
+          "description": "Personal API key from https://aicartoongenerator.io/mcp (optional for list_styles; required for generation and credits).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "TOONDERLY_API_BASE_URL",
+          "description": "Optional base URL override (defaults to https://aicartoongenerator.io).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aicartoongenerator.io/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token using your Toonderly API key (e.g. Bearer acg_live_...). Optional for list_styles.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
