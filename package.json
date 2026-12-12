@@ -1,0 +1,40 @@
+{
+  "name": "toonderly-mcp",
+  "version": "1.0.0",
+  "description": "Official MCP Server & Agent Skill for AI Cartoon Generator (Toonderly) — turn text prompts and photos into cartoon and anime artwork.",
+  "type": "module",
+  "bin": {
+    "toonderly-mcp": "./bin/toonderly-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "agent-skills",
+    "claude-code",
+    "cursor",
+    "ai-cartoon-generator",
+    "toonderly",
+    "image-generation",
+    "anime",
+    "cartoon"
+  ],
+  "homepage": "https://aicartoongenerator.io/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CreamyMagic/toonderly-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CreamyMagic/toonderly-mcp/issues"
+  },
+  "license": "MIT"
+}
